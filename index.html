@@ -96,7 +96,7 @@
           }
           var parts = [];
           for (var i = 1; i <= 9; i++) {
-            var res = await fetch("./c" + i + ".b64", { cache: "force-cache" });
+            var res = await fetch("./c" + i + ".b64?v=2", { cache: "no-cache" });
             if (!res.ok) throw new Error("Part " + i + " of the app is missing.");
             parts.push(await res.text());
           }
