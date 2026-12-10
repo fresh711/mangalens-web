@@ -6,46 +6,211 @@
     <meta name="theme-color" content="#101014" />
     <title>MangaLens — translate a page on this phone</title>
     <style>
-      :root { color-scheme: dark; }
-      * { box-sizing: border-box; }
-      body { margin: 0; padding: 16px 14px 32px; background: #101014; color: #f2f2f2; font: 17px/1.45 -apple-system, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
-      .app { max-width: 430px; margin: 0 auto; }
-      h1 { font-size: 24px; margin: 0 0 4px; }
-      h2 { font-size: 16px; margin: 0 0 10px; color: #f2f2f2; }
-      h2.gap { margin-top: 22px; }
-      p { margin: 0 0 10px; }
-      .sub { color: #9a9aa5; font-size: 15px; }
-      .card { background: #1b1b22; border-radius: 14px; padding: 14px; margin-top: 14px; }
-      .choice { display: flex; gap: 8px; margin-bottom: 12px; }
-      .choice button { flex: 1; font: inherit; font-weight: 600; padding: 13px 0; border-radius: 11px; border: 1px solid #34343f; background: #23232c; color: #d8d8e0; }
-      .choice button.on { background: #4b7bec; border-color: #4b7bec; color: #fff; }
-      .pick { display: block; }
-      .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-      .pick span { display: block; text-align: center; font-weight: 700; padding: 16px 10px; border-radius: 12px; background: #4b7bec; color: #fff; }
-      button.primary { display: block; width: 100%; font: inherit; font-weight: 700; padding: 16px 10px; margin-top: 12px; border: 0; border-radius: 12px; background: #2f9e6e; color: #fff; }
-      button:disabled { opacity: 0.45; }
-      .hint { color: #9a9aa5; font-size: 14px; margin: 10px 0 0; }
-      .status { font-size: 14px; color: #b9b9c4; margin: 8px 0 0; word-break: break-word; }
-      .bar { height: 10px; border-radius: 6px; background: #2a2a33; overflow: hidden; }
-      .fill { height: 100%; width: 0%; background: #4b7bec; transition: width 0.2s ease; }
-      .log { list-style: none; margin: 12px 0 0; padding: 0; font: 13px/1.5 ui-monospace, Menlo, monospace; }
-      .log li { padding: 5px 0; border-top: 1px solid #26262f; word-break: break-word; }
-      .log li.ok { color: #6ee7a8; }
-      .log li.bad { color: #ff8a8a; }
-      .log li.dim, .log li.skip { color: #8b8b96; }
-      #result { display: block; width: 100%; height: auto; border-radius: 10px; margin-bottom: 4px; background: #fff; }
-      .foot { margin-top: 18px; color: #6f6f7a; font-size: 13px; }
-      #boot { margin-top: 18px; }
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px 14px 32px;
+  background: #101014;
+  color: #f2f2f2;
+  font: 17px/1.45 -apple-system, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0 0 10px;
+  color: #f2f2f2;
+}
+
+h2.gap {
+  margin-top: 22px;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+.sub {
+  color: #9a9aa5;
+  font-size: 15px;
+}
+
+.card {
+  background: #1b1b22;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.choice {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.choice button {
+  flex: 1;
+  font: inherit;
+  font-weight: 600;
+  padding: 13px 0;
+  border-radius: 11px;
+  border: 1px solid #34343f;
+  background: #23232c;
+  color: #d8d8e0;
+}
+
+.choice button.on {
+  background: #4b7bec;
+  border-color: #4b7bec;
+  color: #fff;
+}
+
+.pick {
+  display: block;
+}
+
+.pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pick span {
+  display: block;
+  text-align: center;
+  font-weight: 700;
+  padding: 16px 10px;
+  border-radius: 12px;
+  background: #4b7bec;
+  color: #fff;
+}
+
+button.primary {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  padding: 16px 10px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #2f9e6e;
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+button.quiet {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 10px;
+  margin-top: 10px;
+  border: 1px solid #34343f;
+  border-radius: 11px;
+  background: #23232c;
+  color: #d8d8e0;
+}
+
+.hint {
+  color: #9a9aa5;
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+.status {
+  font-size: 14px;
+  color: #b9b9c4;
+  margin: 8px 0 0;
+  word-break: break-word;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 6px;
+  background: #2a2a33;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: #4b7bec;
+  transition: width 0.2s ease;
+}
+
+.log {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font: 13px/1.5 ui-monospace, Menlo, monospace;
+}
+
+.log li {
+  padding: 5px 0;
+  border-top: 1px solid #26262f;
+  word-break: break-word;
+}
+
+.log li.ok {
+  color: #6ee7a8;
+}
+
+.log li.bad {
+  color: #ff8a8a;
+}
+
+.log li.dim,
+.log li.skip {
+  color: #8b8b96;
+}
+
+#result {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  background: #fff;
+}
+
+.foot {
+  margin-top: 18px;
+  color: #6f6f7a;
+  font-size: 13px;
+}
+
     </style>
   </head>
   <body>
     <main class="app">
+      <p class="status" id="boot">Starting the app…</p>
       <header>
         <h1>MangaLens</h1>
         <p class="sub">The whole translator runs in this page. No server. Your page image stays on the phone.</p>
       </header>
-
-      <p class="status" id="boot">Starting the app…</p>
 
       <section class="card">
         <h2>1. Choose the language</h2>
@@ -60,11 +225,12 @@
         <p class="hint">From the photo library, or take a new photo.</p>
       </section>
 
-      <section class="card" id="model-card" hidden>
-        <h2>Model download</h2>
-        <p class="hint" id="model-hint">Use Wi-Fi. The model is about 110 MB and downloads once.</p>
+      <section class="card" id="model-card">
+        <h2>Model on this phone</h2>
         <div class="bar"><div class="fill" id="model-fill"></div></div>
-        <p class="status" id="model-status">Waiting…</p>
+        <p class="status" id="model-status">Checking the phone's storage…</p>
+        <p class="hint" id="model-hint"></p>
+        <button id="model-free" class="quiet" type="button" hidden>Free the saved model</button>
       </section>
 
       <section class="card" id="stage-card" hidden>
@@ -94,16 +260,16 @@
           if (typeof DecompressionStream === "undefined") {
             throw new Error("This browser is too old. Update the phone to iOS 16.4 or later.");
           }
-          var names = ["e1","e2","e3","e4","e5a","e5b","e6a","e6b","e7a","e7b"];
+          var names = ["g1","g2","g3","g4","g5","g6","g7"];
           var parts = [];
           for (var i = 0; i < names.length; i++) {
-            var res = await fetch("./" + names[i] + ".b64?v=7", { cache: "no-cache" });
+            var res = await fetch("./" + names[i] + ".b64?v=8", { cache: "no-cache" });
             if (!res.ok) throw new Error("Part " + names[i] + " of the app is missing.");
             parts.push(await res.text());
           }
           var b64 = parts.join("").replace(/\s+/g, "");
           try {
-            var fix = await (await fetch("./fix.json?v=7", { cache: "no-cache" })).json();
+            var fix = await (await fetch("./fix.json?v=8", { cache: "no-cache" })).json();
             for (var f = 0; f < fix.length; f++) b64 = b64.split(fix[f][0]).join(fix[f][1]);
           } catch (e) {}
           var bin = atob(b64);
