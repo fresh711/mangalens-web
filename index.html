@@ -95,12 +95,16 @@
             throw new Error("This browser is too old. Update the phone to iOS 16.4 or later.");
           }
           var parts = [];
-          for (var i = 1; i <= 10; i++) {
-            var res = await fetch("./c" + i + ".b64?v=5", { cache: "no-cache" });
+          for (var i = 1; i <= 13; i++) {
+            var res = await fetch("./d" + i + ".b64?v=6", { cache: "no-cache" });
             if (!res.ok) throw new Error("Part " + i + " of the app is missing.");
             parts.push(await res.text());
           }
           var b64 = parts.join("").replace(/\s+/g, "");
+          try {
+            var fix = await (await fetch("./fix.json?v=6", { cache: "no-cache" })).json();
+            for (var f = 0; f < fix.length; f++) b64 = b64.split(fix[f][0]).join(fix[f][1]);
+          } catch (e) {}
           var bin = atob(b64);
           var bytes = new Uint8Array(bin.length);
           for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
