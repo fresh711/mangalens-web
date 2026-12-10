@@ -94,15 +94,16 @@
           if (typeof DecompressionStream === "undefined") {
             throw new Error("This browser is too old. Update the phone to iOS 16.4 or later.");
           }
+          var names = ["e1","e2","e3","e4","e5a","e5b","e6a","e6b","e7a","e7b"];
           var parts = [];
-          for (var i = 1; i <= 13; i++) {
-            var res = await fetch("./d" + i + ".b64?v=6", { cache: "no-cache" });
-            if (!res.ok) throw new Error("Part " + i + " of the app is missing.");
+          for (var i = 0; i < names.length; i++) {
+            var res = await fetch("./" + names[i] + ".b64?v=7", { cache: "no-cache" });
+            if (!res.ok) throw new Error("Part " + names[i] + " of the app is missing.");
             parts.push(await res.text());
           }
           var b64 = parts.join("").replace(/\s+/g, "");
           try {
-            var fix = await (await fetch("./fix.json?v=6", { cache: "no-cache" })).json();
+            var fix = await (await fetch("./fix.json?v=7", { cache: "no-cache" })).json();
             for (var f = 0; f < fix.length; f++) b64 = b64.split(fix[f][0]).join(fix[f][1]);
           } catch (e) {}
           var bin = atob(b64);
