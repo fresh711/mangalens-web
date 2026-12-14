@@ -9,4 +9,5 @@ copies the files that address serves (`index.html`, `app.css`, `app.js`) into th
 repository, so this copy is always the same app. It runs on every push and can be started
 by hand from the Actions tab.
 
-The copy was refreshed after the two-scan fix of 14 December 2026.
+The copy was refreshed after the two-scan fix of 14 December 2026, and again after the
+area-isolation fix of the same day.
